@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(rangers_native LANGUAGES C)
 option(RANGERS_MATRIX "Build the shared 2D and planetary battle renderer" ON)
+option(MATRIXGAME_CHEATS "Enable game developer cheats" ON)
 if(RANGERS_MATRIX)
   enable_language(CXX)
   if(APPLE)

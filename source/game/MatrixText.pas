@@ -22,7 +22,9 @@ uses
   Classes,
   GameGraphics,
   GR_Main,
-  EC_CacheFont;
+  EC_CacheFont,
+  GameDiagnostics,
+  SysUtils;
 
 procedure DrawBattleText(
     Buffer: TGraphBufGR;
@@ -57,6 +59,16 @@ begin
     begin
       Height := Layout.Size.Y + 4;
       SourceClip.Bottom := Height;
+    end;
+    // Diagnostics: an impossible size must not abort the whole battle.
+    if (Width <= 0) or (Height <= 0) or (Int64(Width) * Height > 16 * 1024 * 1024) then
+    begin
+      LogGameMessage(gllError, 'robots',
+          'Bad battle text size ' + IntToStr(Width) + 'x' + IntToStr(Height) + '; wrap=' + IntToStr(Wrap)
+              + '; font=' + UnicodeString(WideString(FontName))
+              + '; text=' + UnicodeString(Copy(WideString(Text), 1, 300)));
+      Width := 4;
+      Height := 4;
     end;
     Buffer.AllocateRgbaTight(Width, Height);
     Buffer.ClearPixels;
