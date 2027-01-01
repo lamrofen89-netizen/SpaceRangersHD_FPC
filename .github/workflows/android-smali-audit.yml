@@ -57,7 +57,7 @@ jobs:
           mkdir -p build/smali
 
           curl -fL --retry 3 \
-            "https://github.com/baksmali/smali/releases/download/v3.0.10/smali-3.0.10-fat.jar" \
+            "https://github.com/baksmali/smali/releases/download/v3.0.10/smali-3.0.10-fat-release.jar" \
             -o build/smali/smali.jar
 
           echo "32fa0e88a6c397b3922201adf5f3e534fbaed5a663c71d0c558c3ddce0af844a  build/smali/smali.jar" \
